@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100b20">
+    <title>GameZone 2.0 - Portal Gier</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="#" class="logo">GAME<span>ZONE</span></a>
+
+    <nav>
+        <a href="#home">Główna</a>
+        <a href="#games">Gry</a>
+        <a href="#favorites">Ulubione</a>
+    </nav>
+
+    <div class="player">
+        <span>⭐</span>
+        <span id="totalScore">0</span>
+        <span>pkt</span>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">⚡ TWOJE CENTRUM ROZRYWKI</span>
+        <h1>WITAJ W <span>GAMEZONE</span></h1>
+        <p>Odkrywaj gry, zdobywaj punkty i bij rekordy!</p>
+        <a href="#games" class="main-button">ZAGRAJ TERAZ 🚀</a>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="section-title" id="games">
+        <h2>🎮 Biblioteka gier</h2>
+        <p>Wybierz swoją ulubioną grę</p>
+    </section>
+
+    <input
+        type="search"
+        id="search"
+        class="search"
+        placeholder="🔍 Szukaj gry..."
+    >
+
+    <div class="categories" id="categories">
+        <button class="category active" data-category="Wszystkie">Wszystkie</button>
+        <button class="category" data-category="Akcja">⚔️ Akcja</button>
+        <button class="category" data-category="Logiczne">🧠 Logiczne</button>
+        <button class="category" data-category="Arcade">👾 Arcade</button>
+        <button class="category" data-category="Wyścigi">🏎️ Wyścigi</button>
+        <button class="category" data-category="Przygodowe">🗺️ Przygodowe</button>
+    </div>
+
+    <section class="game-grid" id="gameGrid"></section>
+
+    <section class="favorites-section" id="favorites">
+        <h2>💜 Twoje ulubione</h2>
+        <p>Dodaj gry do ulubionych, klikając serduszko.</p>
+        <div id="favoriteList"></div>
+    </section>
+
+</main>
+
+<div class="modal" id="gameModal">
+    <div class="modal-content">
+        <button class="close" id="closeModal">✕</button>
+        <h2 id="modalTitle">Gra</h2>
+        <div id="gameArea"></div>
+    </div>
+</div>
+
+<footer>
+    <h2>GAMEZONE</h2>
+    <p>© 2026 GameZone. Stworzone dla graczy 💜</p>
+</footer>
+
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
