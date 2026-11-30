@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone - Clicker</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #10091d;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.game {
+    max-width: 500px;
+    margin: 60px auto;
+    background: #211438;
+    padding: 35px 20px;
+    border-radius: 25px;
+    box-shadow: 0 0 30px #9333ea55;
+    border: 1px solid #9333ea;
+}
+
+h1 {
+    color: #c084fc;
+}
+
+.score {
+    font-size: 65px;
+    margin: 25px;
+    color: #d8b4fe;
+}
+
+#clickButton {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 4px solid #d8b4fe;
+    background: #9333ea;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 30px #9333ea;
+    transition: 0.1s;
+}
+
+#clickButton:active {
+    transform: scale(0.92);
+}
+
+button {
+    background: #9333ea;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+p {
+    color: #d8b4fe;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+<h1>⚡ CLICKER GAME</h1>
+
+<p>Klikaj jak najszybciej!</p>
+
+<div class="score" id="score">0</div>
+
+<p id="timer">Czas: 10 sekund</p>
+
+<button id="clickButton" disabled>
+KLIKNIJ!
+</button>
+
+<br>
+
+<button id="startButton">
+ROZPOCZNIJ GRĘ
+</button>
+
+<p id="message">Przygotuj się!</p>
+
+<p id="record">Rekord: 0</p>
+
+</div>
+
+<script>
+
+let score = 0;
+let time = 10;
+let playing = false;
+let timer = null;
+
+let record = Number(
+    localStorage.getItem("clickerRecord") || 0
+);
+
+document.getElementById("record").innerText =
+    "Rekord: " + record;
+
+const clickButton =
+    document.getElementById("clickButton");
+
+const startButton =
+    document.getElementById("startButton");
+
+function startGame() {
+
+    if (playing) return;
+
+    clearInterval(timer);
+
+    score = 0;
+    time = 10;
+    playing = true;
+
+    document.getElementById("score").innerText = score;
+    document.getElementById("timer").innerText =
+        "Czas: " + time + " sekund";
+
+    document.getElementById("message").innerText =
+        "START! Klikaj!";
+
+    clickButton.disabled = false;
+    startButton.disabled = true;
+
+    timer = setInterval(function() {
+
+        time--;
+
+        document.getElementById("timer").innerText =
+            "Czas: " + time + " sekund";
+
+        if (time <= 0) {
+
+            clearInterval(timer);
+            timer = null;
+
+            playing = false;
+
+            clickButton.disabled = true;
+            startButton.disabled = false;
+
+            if (score > record) {
+
+                record = score;
+
+                localStorage.setItem(
+                    "clickerRecord",
+                    record
+                );
+
+                document.getElementById("record").innerText =
+                    "Rekord: " + record;
+            }
+
+            document.getElementById("message").innerText =
+                "KONIEC! Twój wynik: " + score;
+
+        }
+
+    }, 1000);
+
+}
+
+clickButton.addEventListener("click", function() {
+
+    if (!playing) return;
+
+    score++;
+
+    document.getElementById("score").innerText = score;
+
+});
+
+startButton.addEventListener("click", startGame);
+
+</script>
+
+</body>
+</html>

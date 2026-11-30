@@ -120,18 +120,35 @@ function addPoints(points) {
     document.getElementById("totalScore").textContent = score;
 }
 
+
 function openGame(game) {
     clearInterval(currentTimer);
     currentTimer = null;
 
     modal.classList.add("open");
     modalTitle.textContent = game.icon + " " + game.name;
+
     gameArea.innerHTML = "";
 
-    if (game.id === 1) clickerGame();
-    if (game.id === 2) guessingGame();
-    if (game.id === 3) rpsGame();
+    const gamePaths = {
+        1: "games/clicker/index.html",
+        2: "games/guessing/index.html",
+        3: "games/rps/index.html"
+    };
+
+    const frame = document.createElement("iframe");
+
+    frame.src = gamePaths[game.id];
+    frame.title = game.name;
+    frame.style.width = "100%";
+    frame.style.height = "500px";
+    frame.style.border = "0";
+    frame.style.borderRadius = "12px";
+    frame.style.background = "#10091d";
+
+    gameArea.appendChild(frame);
 }
+
 
 function closeGame() {
     clearInterval(currentTimer);

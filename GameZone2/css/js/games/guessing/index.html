@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guessing Game - GameZone</title>
+
+<style>
+body {
+    background: #10091d;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 50px 15px;
+}
+
+.box {
+    max-width: 450px;
+    margin: auto;
+    background: #211438;
+    padding: 35px 20px;
+    border: 1px solid #9333ea;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #9333ea55;
+}
+
+h1 {
+    color: #c084fc;
+}
+
+input {
+    padding: 15px;
+    font-size: 20px;
+    width: 150px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+}
+
+button {
+    background: #9333ea;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#result {
+    color: #d8b4fe;
+    min-height: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🔢 ZGADNIJ LICZBĘ</h1>
+
+<p>Wylosowałem liczbę od 1 do 100!</p>
+
+<input id="number" type="number" min="1" max="100">
+
+<br>
+
+<button onclick="check()">SPRAWDŹ</button>
+
+<button onclick="restart()">NOWA GRA</button>
+
+<h2 id="result">Powodzenia!</h2>
+
+<p id="attempts">Liczba prób: 0</p>
+
+</div>
+
+<script>
+
+let secret = Math.floor(Math.random() * 100) + 1;
+let attempts = 0;
+let finished = false;
+
+function check() {
+
+    if (finished) return;
+
+    const input = document.getElementById("number");
+    const number = Number(input.value);
+
+    if (!Number.isInteger(number) || number < 1 || number > 100) {
+        document.getElementById("result").innerText =
+            "Podaj liczbę od 1 do 100!";
+        return;
+    }
+
+    attempts++;
+
+    document.getElementById("attempts").innerText =
+        "Liczba prób: " + attempts;
+
+    if (number === secret) {
+
+        finished = true;
+
+        document.getElementById("result").innerText =
+            "🎉 BRAWO! ZGADŁEŚ!";
+
+    } else if (number < secret) {
+
+        document.getElementById("result").innerText =
+            "Za mało! Spróbuj większej liczby.";
+
+    } else {
+
+        document.getElementById("result").innerText =
+            "Za dużo! Spróbuj mniejszej liczby.";
+
+    }
+
+    input.value = "";
+}
+
+function restart() {
+
+    secret = Math.floor(Math.random() * 100) + 1;
+    attempts = 0;
+    finished = false;
+
+    document.getElementById("number").value = "";
+    document.getElementById("attempts").innerText =
+        "Liczba prób: 0";
+
+    document.getElementById("result").innerText =
+        "Nowa gra! Powodzenia!";
+}
+
+</script>
+
+</body>
+</html>

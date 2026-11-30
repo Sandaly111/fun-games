@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rock Paper Scissors - GameZone</title>
+
+<style>
+body {
+    background: #10091d;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 50px 15px;
+}
+
+.box {
+    max-width: 500px;
+    margin: auto;
+    background: #211438;
+    padding: 35px 20px;
+    border-radius: 20px;
+    border: 1px solid #9333ea;
+    box-shadow: 0 0 25px #9333ea55;
+}
+
+h1 {
+    color: #c084fc;
+}
+
+button {
+    background: #9333ea;
+    color: white;
+    padding: 18px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 8px;
+}
+
+button:hover {
+    background: #a855f7;
+}
+
+#result {
+    color: #d8b4fe;
+    font-size: 20px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>✊ PAPIER KAMIEŃ NOŻYCE</h1>
+
+<p>Wybierz swój ruch!</p>
+
+<button onclick="play('papier')">📄</button>
+<button onclick="play('kamien')">🪨</button>
+<button onclick="play('nozyce')">✂️</button>
+
+<h2 id="result">Zaczynamy?</h2>
+
+<p id="score">Wygrane: 0 | Przegrane: 0 | Remisy: 0</p>
+
+<button onclick="resetGame()">RESET</button>
+
+</div>
+
+<script>
+
+let wins = 0;
+let losses = 0;
+let draws = 0;
+
+function play(user) {
+
+    const options = ["papier", "kamien", "nozyce"];
+
+    const computer =
+        options[Math.floor(Math.random() * 3)];
+
+    let result;
+
+    if (user === computer) {
+
+        result = "🤝 REMIS!";
+        draws++;
+
+    } else if (
+        (user === "papier" && computer === "kamien") ||
+        (user === "kamien" && computer === "nozyce") ||
+        (user === "nozyce" && computer === "papier")
+    ) {
+
+        result = "🎉 WYGRAŁEŚ!";
+        wins++;
+
+    } else {
+
+        result = "😢 KOMPUTER WYGRAŁ!";
+        losses++;
+
+    }
+
+    document.getElementById("result").innerText =
+        "Ty: " + user +
+        " | Komputer: " + computer +
+        " | " + result;
+
+    document.getElementById("score").innerText =
+        "Wygrane: " + wins +
+        " | Przegrane: " + losses +
+        " | Remisy: " + draws;
+
+}
+
+function resetGame() {
+
+    wins = 0;
+    losses = 0;
+    draws = 0;
+
+    document.getElementById("result").innerText =
+        "Zaczynamy od nowa!";
+
+    document.getElementById("score").innerText =
+        "Wygrane: 0 | Przegrane: 0 | Remisy: 0";
+
+}
+
+</script>
+
+</body>
+</html>
